@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <h1>Grand Cinema</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="seats.html" class="nav-link">Book Tickets</a>
+                <a href="booking.html" class="nav-link active">My Bookings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h2 class="section-title">My Bookings</h2>
+
+            <!-- All Bookings List -->
+            <div class="bookings-list-section" id="bookingsListSection">
+                <h3>Your Bookings</h3>
+                <div class="bookings-list" id="bookingsList">
+                    <!-- Bookings will be loaded here -->
+                </div>
+            </div>
+
+            <!-- No Bookings Message -->
+            <div class="no-bookings" id="noBookings">
+                <span class="no-bookings-icon">🎟️</span>
+                <h3>No Bookings Found</h3>
+                <p>You haven't made any bookings yet.</p>
+                <a href="seats.html" class="btn btn-primary">Book Your First Movie</a>
+            </div>
+
+            <!-- Booking Details -->
+            <div class="booking-details-container" id="bookingDetailsContainer">
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <h3>Booking Details</h3>
+                        <span class="booking-status" id="bookingStatus">Confirmed</span>
+                    </div>
+                    <div class="booking-body">
+                        <div class="detail-row">
+                            <span class="detail-label">Booking ID:</span>
+                            <span class="detail-value" id="detailBookingId">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Customer Name:</span>
+                            <span class="detail-value" id="detailCustomerName">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value" id="detailCustomerEmail">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Movie:</span>
+                            <span class="detail-value" id="detailMovieName">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Show Time:</span>
+                            <span class="detail-value" id="detailShowTime">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Seats:</span>
+                            <span class="detail-value" id="detailSeats">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Total Price:</span>
+                            <span class="detail-value price" id="detailTotalPrice">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Booking Date:</span>
+                            <span class="detail-value" id="detailBookingDate">-</span>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <button type="button" class="btn btn-danger" id="cancelBooking">
+                            Cancel Booking
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="printBooking">
+                            Print Ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cancel Confirmation Modal -->
+            <div class="modal" id="cancelModal">
+                <div class="modal-content">
+                    <h3>Cancel Booking?</h3>
+                    <p>Are you sure you want to cancel this booking? This action cannot be undone.</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelNo">
+                            No, Keep It
+                        </button>
+                        <button type="button" class="btn btn-danger" id="cancelYes">
+                            Yes, Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Bookings Section -->
+            <div class="all-bookings">
+                <h3>Quick Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalBookings">0</span>
+                        <span class="stat-label">Total Bookings</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalSpent">$0.00</span>
+                        <span class="stat-label">Total Spent</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalSeats">0</span>
+                        <span class="stat-label">Seats Booked</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Grand Cinema. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize booking page
+        document.addEventListener('DOMContentLoaded', function() {
+            initBookingPage();
+        });
+    </script>
+</body>
+</html>
+
